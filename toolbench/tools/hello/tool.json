@@ -1,0 +1,12 @@
+{
+	"sdk": 1,
+	"id": "hello",
+	"name": "Hello",
+	"blurb": "Says hello to a name.",
+	"version": "1.0.0",
+	"capabilities": ["pure"],
+	"runtime": { "entry": "index.ts" },
+	"kinds": ["text", "error"],
+	"inputs": [{ "id": "name", "type": "text", "label": "Name", "default": "Ahmed" }],
+	"help": "README.md"
+}

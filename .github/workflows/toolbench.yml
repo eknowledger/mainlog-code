@@ -1,0 +1,24 @@
+name: toolbench
+# Runs only when this post's folder changes: every step's own tests, the fixture harness over all seven, the type
+# check, and a build of the host page, which is what proves the worker still bundles.
+on:
+  push:
+    paths: ["toolbench/**", ".github/workflows/toolbench.yml"]
+  pull_request:
+    paths: ["toolbench/**", ".github/workflows/toolbench.yml"]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: toolbench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build

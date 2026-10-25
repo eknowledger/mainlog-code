@@ -21,6 +21,7 @@ CI job that runs the code and checks it still prints what the post says it print
 | [How many concepts does a framework need?](https://mainlog.dev/posts/concept-count/) | [`concept-count/`](concept-count/) | Python, Django, pytest, FastAPI |
 | [If you can't explain it in one sentence, it doesn't belong in your API](https://mainlog.dev/posts/one-sentence-api/) | [`one-sentence-api/`](one-sentence-api/) | Python |
 | [What plugin discovery actually checks](https://mainlog.dev/posts/plugin-discovery/) | [`plugin-discovery/`](plugin-discovery/) | Python, pip, pytest, Flask, stevedore |
+| [Introducing toolbench: a tiny framework for interactive web tools](https://mainlog.dev/posts/toolbench/) | [`toolbench/`](toolbench/) | TypeScript, toolbench, Vite |
 
 A post links its folder at a specific commit, so the code you read in the post is the code you find here, even
 after a folder changes. A demo that grows into a project of its own moves to its own repository.

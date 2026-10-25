@@ -1,0 +1,17 @@
+[
+	{
+		"name": "says hello to the default name",
+		"input": { "name": "Ahmed" },
+		"expect": { "kind": "text", "text": "Hello, Ahmed." }
+	},
+	{
+		"name": "trims the name it is given",
+		"input": { "name": "  Ada  " },
+		"expect": { "kind": "text", "text": "Hello, Ada." }
+	},
+	{
+		"name": "an empty name is an error on the name field, not an empty greeting",
+		"input": { "name": "   " },
+		"expect": { "kind": "error", "message": "Type a name.", "input": "name" }
+	}
+]
