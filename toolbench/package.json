@@ -16,8 +16,8 @@
     "preview": "vite preview host"
   },
   "dependencies": {
-    "@toolbench/runtime": "0.11.0",
-    "@toolbench/sdk": "0.11.0"
+    "@toolbench/runtime": "0.15.0",
+    "@toolbench/sdk": "0.15.0"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

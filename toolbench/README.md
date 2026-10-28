@@ -34,6 +34,8 @@ Nothing in it draws the form, the Run button or the result, and it imports only 
   chunk of its own that the browser fetches when the tool opens.
 - `main.ts`: `defineToolHost({ source })`, which defines the `<tool-host>` element.
 - `index.html`: one `<tool-host tool="hello" mode="page">`.
+- `vite.config.ts`: `toolbench()` from `@toolbench/runtime/vite`, which checks every `tool.json` during the build, so
+  the page never downloads the manifest checker, and a bad manifest fails the build naming the file and the field.
 
 A tool that runs in a worker also needs a worker entry the host owns, because only the host's bundler can see the
 tool modules. The getting-started guide covers it: <https://www.eknowledger.com/toolbench/docs.html>.
@@ -45,5 +47,5 @@ the manifest, checks the directory name is the tool's id, runs every case in `ca
 exactly, and runs every sample the manifest offers.
 
 The packages are [`@toolbench/sdk`](https://www.npmjs.com/package/@toolbench/sdk) and
-[`@toolbench/runtime`](https://www.npmjs.com/package/@toolbench/runtime), pinned here to 0.11.0, the version mainLog
+[`@toolbench/runtime`](https://www.npmjs.com/package/@toolbench/runtime), pinned here to 0.15.0, the version mainLog
 runs.
