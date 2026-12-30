@@ -30,7 +30,8 @@ jobs:
           if python -c "import sys, asyncio; sys.path.insert(0, 'proposals'); import tool_as_proposed; asyncio.run(tool_as_proposed.transfer_call('+15550100'))" 2> err.txt; then exit 1; fi
           grep -F "NameError: name 'self' is not defined" err.txt
       - name: The rewrite runs
-        run: SIP_TRUNK=my-trunk CALLEE=+15551234567 PYTHONPATH=. python rewrites/voice_agent.py | grep -F "[agent] says: Hi!"
+        run: |
+          SIP_TRUNK=my-trunk CALLEE=+15551234567 PYTHONPATH=. python rewrites/voice_agent.py | grep -F "[agent] says: Hi!"
       - name: The line count the post quotes
         run: |
           python count_lines.py proposals/worker.py rewrites/voice_agent.py | tee lines.txt
