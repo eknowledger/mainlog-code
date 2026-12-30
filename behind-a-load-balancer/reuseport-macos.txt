@@ -1,0 +1,6 @@
+Darwin: 8 sockets on port 61831 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 0 0 0 0 0 0 0 2000  (mean 250, min 0, max 2000)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 100.0% of flows now reach a different socket, 2000 reach the new one
+  one socket leaves (8): 0.0% of flows now reach a different socket

@@ -1,0 +1,67 @@
+Linux: 8 sockets on port 48206 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 255 215 241 233 266 258 271 261  (mean 250, min 215, max 271)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 49.8% of flows now reach a different socket, 231 reach the new one
+  one socket leaves (8): 61.0% of flows now reach a different socket
+Linux: 8 sockets on port 49227 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 239 280 264 238 250 237 237 255  (mean 250, min 237, max 280)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 47.9% of flows now reach a different socket, 228 reach the new one
+  one socket leaves (8): 58.9% of flows now reach a different socket
+Linux: 8 sockets on port 58791 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 241 244 268 251 244 251 253 248  (mean 250, min 241, max 268)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.1% of flows now reach a different socket, 217 reach the new one
+  one socket leaves (8): 60.5% of flows now reach a different socket
+Linux: 8 sockets on port 46107 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 253 275 238 248 251 247 227 261  (mean 250, min 227, max 275)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.5% of flows now reach a different socket, 229 reach the new one
+  one socket leaves (8): 61.8% of flows now reach a different socket
+Linux: 8 sockets on port 59343 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 268 272 258 256 231 236 242 237  (mean 250, min 231, max 272)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.1% of flows now reach a different socket, 211 reach the new one
+  one socket leaves (8): 61.8% of flows now reach a different socket
+Linux: 8 sockets on port 61228 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 246 240 237 246 259 269 247 256  (mean 250, min 237, max 269)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 51.6% of flows now reach a different socket, 229 reach the new one
+  one socket leaves (8): 63.0% of flows now reach a different socket
+Linux: 8 sockets on port 37883 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 260 256 257 249 223 238 250 267  (mean 250, min 223, max 267)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 49.8% of flows now reach a different socket, 233 reach the new one
+  one socket leaves (8): 61.5% of flows now reach a different socket
+Linux: 8 sockets on port 61559 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 255 259 245 239 266 220 252 264  (mean 250, min 220, max 266)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.4% of flows now reach a different socket, 239 reach the new one
+  one socket leaves (8): 62.0% of flows now reach a different socket
+Linux: 8 sockets on port 34951 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 262 252 244 234 252 236 259 261  (mean 250, min 234, max 262)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.1% of flows now reach a different socket, 237 reach the new one
+  one socket leaves (8): 62.0% of flows now reach a different socket
+Linux: 8 sockets on port 62554 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 240 264 228 276 261 240 266 225  (mean 250, min 225, max 276)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 50.7% of flows now reach a different socket, 193 reach the new one
+  one socket leaves (8): 61.0% of flows now reach a different socket
+Linux: 8 sockets on port 63860 with SO_REUSEPORT, 2,000 flows x 5 packets
+  received 10,000 of 10,000 packets
+  flows per socket: 258 253 239 238 250 244 274 244  (mean 250, min 238, max 274)
+  flows whose packets reached more than one socket: 0
+  one more socket joins (9): 49.5% of flows now reach a different socket, 220 reach the new one
+  one socket leaves (8): 60.8% of flows now reach a different socket
+over 11 runs: 215 to 280 flows per socket, 0 split flows, 47.9% to 51.6% moved on a join, 58.9% to 63.0% on a leave

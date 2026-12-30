@@ -1,0 +1,53 @@
+name: behind-a-load-balancer
+# Runs only when this post's folder changes, and fails if the demo stops printing what the post quotes.
+on:
+  push:
+    paths: ["behind-a-load-balancer/**", ".github/workflows/behind-a-load-balancer.yml"]
+  pull_request:
+    paths: ["behind-a-load-balancer/**", ".github/workflows/behind-a-load-balancer.yml"]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: behind-a-load-balancer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The rules, as tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: The scenarios print exactly what the post quotes
+        # Seeded and simulated, so the whole output is compared, not a few lines.
+        run: |
+          python demo.py | diff - demo-output.txt
+          python fleet.py | diff - fleet-output.txt
+          grep -F "check 1 from 192.0.2.10:54321 -> t1 (reads c1 t1) -> answered" demo-output.txt
+          grep -F "Alice (mobile)  203.0.113.7:61003    check -> t2 drops it, no answer" demo-output.txt
+          grep -F "flow table lost                   dropped until the next check: mean 125 (2.5 s), median 120, max 295 (5.9 s)" demo-output.txt
+          grep -F "Alice's flow still goes to t1; next 5 s: t1 heard 250 of 250" demo-output.txt
+          grep -F "calls that were on r2, moved to the other relays: 35 of 100; packets each lost until its next check: mean 126, max 277" demo-output.txt
+          grep -E "^    hash, modulo N +33.6% +32.8% +75.1%$" fleet-output.txt
+          grep -E "^    relay, reads the ufrag +100.0% +100.0% +0.0%$" fleet-output.txt
+      - name: The relay works on real sockets
+        run: |
+          python serve.py | tee /tmp/serve.txt
+          grep -F "second socket: answers verified 2, t1 heard 100 media packets so far" /tmp/serve.txt
+          grep -F "packets received: t0 0, t1 102, t2 0" /tmp/serve.txt
+      - name: SO_REUSEPORT on Linux spreads flows and keeps each on one socket
+        # Ports are random, so the counts differ per run: only the shape is checked.
+        run: |
+          python reuseport.py | tee /tmp/reuse.txt
+          grep -F "received 10,000 of 10,000 packets" /tmp/reuse.txt
+          grep -F "flows whose packets reached more than one socket: 0" /tmp/reuse.txt
+          python - <<'PY'
+          import re
+          t = open("/tmp/reuse.txt").read()
+          counts = [int(n) for n in re.search(r"flows per socket: ([\d ]+)  ", t).group(1).split()]
+          assert len(counts) == 8 and min(counts) > 150 and max(counts) < 350, counts
+          moved = float(re.search(r"joins \(9\): ([\d.]+)%", t).group(1))
+          assert 30 < moved < 75, moved
+          print("spread", counts, "moved on join", moved)
+          PY
