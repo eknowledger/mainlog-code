@@ -68,12 +68,17 @@ class Transceiver:
         return []
 
     def _check(self, src: Addr, packet: bytes) -> list[bytes]:
-        mine = (stun.username_of(packet) or "").split(":", 1)[0]
+        mine, _, theirs = (stun.username_of(packet) or "").partition(":")
         call = self.calls.get(mine)
         if call is None:
             return self._drop("check for a ufrag that is not ours")
         if not stun.integrity_ok(packet, call.password):
             return self._drop("check whose MESSAGE-INTEGRITY fails")
+        if theirs != call.client_ufrag:
+            return self._drop("check from a client ufrag that is not the call's")
+        # One address, one call: a valid check for another call can't take over an address a live call uses.
+        if self.by_address.get(src, call) is not call:
+            return self._drop("check from an address another call uses")
         call.addresses.add(src)
         self.by_address[src] = call
         reply = stun.binding_success(packet[8:20], src, call.password)

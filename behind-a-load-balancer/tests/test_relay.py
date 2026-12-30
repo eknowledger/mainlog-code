@@ -136,6 +136,17 @@ class OnlyTheOwnerChecks(unittest.TestCase):
         relay.sweep(31.0)
         self.assertEqual(len(relay.flows), 0)
 
+    def test_another_call_on_the_same_transceiver_cannot_take_alices_address(self):
+        relay, ts, call, alice = setup()
+        send(relay, ts, alice.check(), ALICE, 0.0)
+        mallory = Alice(ts["t1"].answer("mllr"), random.Random(9), ufrag="mllr")  # a valid call of her own on t1
+        name, replies = send(relay, ts, mallory.check(), ALICE, 1.0)
+        self.assertEqual((name, replies), ("t1", []))
+        self.assertIn("check from an address another call uses", ts["t1"].dropped)
+        for i in range(50):
+            send(relay, ts, alice.media(), ALICE, 1.0 + i / 50)
+        self.assertEqual(call.heard, 50)
+
     def test_media_with_a_bad_tag_is_dropped(self):
         relay, ts, call, alice = setup()
         send(relay, ts, alice.check(), ALICE, 0.0)
