@@ -1,17 +1,17 @@
-name: behind-a-load-balancer
+name: webrtc-behind-load-balancer
 # Runs only when this post's folder changes, and fails if the demo stops printing what the post quotes.
 on:
   push:
-    paths: ["behind-a-load-balancer/**", ".github/workflows/behind-a-load-balancer.yml"]
+    paths: ["webrtc-behind-load-balancer/**", ".github/workflows/webrtc-behind-load-balancer.yml"]
   pull_request:
-    paths: ["behind-a-load-balancer/**", ".github/workflows/behind-a-load-balancer.yml"]
+    paths: ["webrtc-behind-load-balancer/**", ".github/workflows/webrtc-behind-load-balancer.yml"]
   workflow_dispatch:
 jobs:
   run:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: behind-a-load-balancer
+        working-directory: webrtc-behind-load-balancer
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +24,9 @@ jobs:
         run: |
           python demo.py | diff - demo-output.txt
           python fleet.py | diff - fleet-output.txt
+          python lab_cases.py | diff - lab-cases.json
           grep -F "check 1 from 192.0.2.10:54321 -> t1 (reads c1 t1) -> answered" demo-output.txt
+          grep -F "known address: reads no byte, goes by the flow" demo-output.txt
           grep -F "Alice (mobile)  203.0.113.7:61003    check -> t2 drops it, no answer" demo-output.txt
           grep -F "flow table lost                   dropped until the next check: mean 125 (2.5 s), median 120, max 295 (5.9 s)" demo-output.txt
           grep -F "Alice's flow still goes to t1; next 5 s: t1 heard 250 of 250" demo-output.txt

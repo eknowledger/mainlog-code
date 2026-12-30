@@ -49,6 +49,13 @@ class Relaying(unittest.TestCase):
         self.assertTrue(alice.answer_ok(out))
         self.assertEqual(relay.flows[ALICE].transceiver, "t1")
 
+    def test_only_the_flows_transceiver_can_send_to_its_client(self):
+        relay, ts, call, alice = setup()
+        send(relay, ts, alice.check(), ALICE, 0.0)
+        self.assertEqual(relay.from_transceiver(inner.wrap(ALICE, b"\x80" + bytes(20)), "t0", 0.1), [])
+        self.assertEqual(relay.dropped["reply to a client another transceiver owns"], 1)
+        self.assertEqual(len(relay.from_transceiver(inner.wrap(ALICE, b"\x80" + bytes(20)), "t1", 0.1)), 1)
+
     def test_media_needs_a_flow(self):
         relay, ts, call, alice = setup()
         self.assertEqual(send(relay, ts, alice.media(), ALICE, 0.0), (None, []))
@@ -123,6 +130,21 @@ class OnlyTheOwnerChecks(unittest.TestCase):
         [reply] = ts["t1"].from_relay(inner.wrap(new, alice.check()))
         self.assertEqual(len(relay.from_transceiver(reply, "t1", 0.02)), 1)
         self.assertEqual(relay.flows[new].transceiver, "t1")
+
+    def test_known_gap_an_address_with_no_flow_belongs_to_the_first_valid_check(self):
+        # The limit the post states: after a restart, Alice's own address has no flow, and a spoofed check that is
+        # valid on another transceiver, answered before Alice's next consent check, takes it. Alice's packets then
+        # keep it alive. A flow table restored from a copy closes this window; a new address can't be protected.
+        relay, ts, call, alice = setup()
+        send(relay, ts, alice.check(), ALICE, 0.0)
+        relay.forget_everything()
+        mallory = Alice(ts["t0"].answer("mllr"), random.Random(9), ufrag="mllr")
+        self.assertEqual(send(relay, ts, mallory.check(), ALICE, 1.0)[0], "t0")
+        self.assertEqual(relay.flows[ALICE].transceiver, "t0")
+        self.assertEqual(send(relay, ts, alice.check(), ALICE, 5.0), ("t0", []))  # t0 drops Alice's own check
+        for i in range(50):
+            send(relay, ts, alice.media(), ALICE, 5.0 + i / 50)
+        self.assertEqual(call.heard, 0)
 
     def test_sweep_forgets_unanswered_checks_and_idle_flows(self):
         relay, ts, call, alice = setup()

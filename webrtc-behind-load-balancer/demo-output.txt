@@ -6,9 +6,9 @@ behind the relay
   check 1 from 192.0.2.10:54321 -> t1 (reads c1 t1) -> answered, XOR-MAPPED-ADDRESS 192.0.2.10:54321, integrity verifies
 
 == 2. One call through the relay: what it reads of each packet
-  check        first byte   0 = STUN      x1   -> t1   relay reads byte 0, then the USERNAME at byte 20
-  DTLS record  first byte  22 = DTLS      x1   -> t1   relay reads byte 0 only, then the flow table
-  RTP          first byte 128 = RTP/RTCP  x50  -> t1   relay reads byte 0 only, then the flow table
+  check        first byte   0 = STUN      x1   -> t1   new address: reads byte 0, then the USERNAME
+  DTLS record  first byte  22 = DTLS      x1   -> t1   known address: reads no byte, goes by the flow
+  RTP          first byte 128 = RTP/RTCP  x50  -> t1   known address: reads no byte, goes by the flow
   t1 verified and heard 50 media packets; the relay holds 1 flow and no key
 
 == 3. The check, byte by byte (what the relay reads is marked >)

@@ -79,21 +79,26 @@ class Relay:
         return ufrag.route(username) if username else None
 
     def from_transceiver(self, data: bytes, sender: str, now: float) -> list[tuple[Addr, bytes]]:
-        """A transceiver's packet goes out of the public port to the client named in front of it, if that client is
-        one the relay has a flow for: the relay is not an open forwarder to the internet. A Binding success from the
-        transceiver a check is waiting on is what makes the flow."""
+        """A transceiver's packet goes out of the public port to the client named in front of it, if the relay has a
+        flow from that client to this transceiver: the relay is not an open forwarder to the internet. A Binding
+        success from the transceiver a check is waiting on is what makes the flow."""
         dst, payload = inner.unwrap(data)
         asked = self.pending.get(dst, {}).get(sender)
         if asked is not None and now - asked <= self.pending_timeout and stun.is_success(payload):
             del self.pending[dst]
             self.flows[dst] = Flow(sender, now)
-        if dst not in self.flows:
+        flow = self.flows.get(dst)
+        if flow is None:
             return self._drop("reply to an unknown client")
+        if flow.transceiver != sender:
+            # Only a client's own transceiver may send to it from the public port.
+            return self._drop("reply to a client another transceiver owns")
         return [(dst, payload)]
 
     def sweep(self, now: float) -> None:
-        """Forget flows that carried nothing for flow_timeout and checks that got no answer in pending_timeout. A
-        relay runs this every few seconds, so finished calls and floods of forged checks don't pile up."""
+        """Forget flows that got no packet from their client for flow_timeout, and checks that got no answer in
+        pending_timeout. A relay runs this every few seconds, so finished calls and floods of forged checks don't pile
+        up."""
         for src in [s for s, f in self.flows.items() if now - f.last_seen > self.flow_timeout]:
             del self.flows[src]
         for src, asked in list(self.pending.items()):

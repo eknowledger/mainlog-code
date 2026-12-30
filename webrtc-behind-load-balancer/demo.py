@@ -106,8 +106,8 @@ def call_through_relay():
         chosen, _ = net.send(WIFI, packet, 0.02)
         seen.setdefault(name, [kind(packet[0]), packet[0], 0, chosen])[2] += 1
     for name, (k, b, n, where) in seen.items():
-        reads = "byte 0, then the USERNAME at byte 20" if k == "STUN" else "byte 0 only, then the flow table"
-        print(f"  {name:<12} first byte {b:>3} = {k:<9} x{n:<3} -> {where}   relay reads {reads}")
+        reads = "new address: reads byte 0, then the USERNAME" if k == "STUN" else "known address: reads no byte, goes by the flow"
+        print(f"  {name:<12} first byte {b:>3} = {k:<9} x{n:<3} -> {where}   {reads}")
     print(f"  t1 verified and heard {call.heard} media packets; the relay holds {len(relay.flows)} flow and no key")
     print()
 
