@@ -1,17 +1,17 @@
-name: webrtc-behind-load-balancer
+name: transceivers-behind-load-balancer
 # Runs only when this post's folder changes, and fails if the demo stops printing what the post quotes.
 on:
   push:
-    paths: ["webrtc-behind-load-balancer/**", ".github/workflows/webrtc-behind-load-balancer.yml"]
+    paths: ["transceivers-behind-load-balancer/**", ".github/workflows/transceivers-behind-load-balancer.yml"]
   pull_request:
-    paths: ["webrtc-behind-load-balancer/**", ".github/workflows/webrtc-behind-load-balancer.yml"]
+    paths: ["transceivers-behind-load-balancer/**", ".github/workflows/transceivers-behind-load-balancer.yml"]
   workflow_dispatch:
 jobs:
   run:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: webrtc-behind-load-balancer
+        working-directory: transceivers-behind-load-balancer
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

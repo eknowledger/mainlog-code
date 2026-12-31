@@ -1,6 +1,6 @@
-# WebRTC behind a load balancer
+# Transceivers behind a load balancer
 
-From the post [WebRTC behind a load balancer](https://mainlog.dev/posts/webrtc-behind-load-balancer/), the seventh in the
+From the post [Transceivers behind a load balancer](https://mainlog.dev/posts/transceivers-behind-load-balancer/), the seventh in the
 series *Real-time voice, from the packet up*.
 
 A relay on one public UDP port in front of three WebRTC servers ("transceivers"), routing every packet to the server
@@ -27,7 +27,7 @@ ordinary alternative, a load balancer that hashes the addresses, so the two can 
 Standard library only, Python 3.12 or later.
 
 ```sh
-cd mainlog-code/webrtc-behind-load-balancer
+cd mainlog-code/transceivers-behind-load-balancer
 python3 demo.py                 # every scenario; or one: first, call, forged, move, restart, bytes, fleet
 python3 fleet.py                # the comparison over 10,000 calls
 python3 serve.py                # the relay on real sockets
